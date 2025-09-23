@@ -8,17 +8,23 @@ const nextConfig = {
   },
   eslint: {
     dirs: ['src'],
-  },
+ },
   env: {
     CUSTOM_KEY: process.env.CUSTOM_KEY,
   },
+  // Enable output tracing for proper deployment on Vercel
+  output: 'standalone',
+  // Only apply rewrites in development
   async rewrites() {
-    return [
-      {
-        source: '/api/:path*',
-        destination: 'http://localhost:8000/api/:path*',
-      },
-    ]
+    if (process.env.NODE_ENV === 'development') {
+      return [
+        {
+          source: '/api/:path*',
+          destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'}/api/:path*`,
+        },
+      ];
+    }
+    return [];
   },
 }
 
