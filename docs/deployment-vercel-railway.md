@@ -63,7 +63,7 @@ The following files have been added for Railway deployment:
 In your Railway project, go to the service settings and add these environment variables:
 
 - `NODE_ENV` = `production`
-- `PORT` = `8000` (Railway will inject this automatically)
+- `PORT` = `8000`
 - `DATABASE_URL` = `your-production-database-url`
 - `JWT_SECRET` = `gZm3K$9xvP@2sR#7nL&5jH!4dF*8kM%6wQ^1tYbUeI0aC3oJ`
 - `FRONTEND_URL` = `https://your-frontend-domain.vercel.app`
@@ -91,6 +91,7 @@ NEXT_PUBLIC_GRAPHQL_URL=https://your-backend-service-production.up.railway.app/g
 ```
 DATABASE_URL=mysql://user:password@host:port/database
 JWT_SECRET=gZm3K$9xvP@2sR#7nL&5jH!4dF*8kM%6wQ^1tYbUeI0aC3oJ
+PORT=8000
 FRONTEND_URL=https://your-frontend-domain.vercel.app
 ```
 
