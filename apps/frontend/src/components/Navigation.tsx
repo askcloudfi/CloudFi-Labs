@@ -3,6 +3,16 @@
 import { useState, useEffect } from 'react'
 import { Menu, X, CloudIcon } from 'lucide-react'
 import Link from 'next/link'
+import type { UrlObject } from 'url'
+
+interface NavItem {
+  name: string;
+  href: `/products` | `/solutions` | `/resources` | `/pricing` | `/company` | `/products/cost-management` | `/solutions/enterprise` | `/solutions/startup` | `/solutions/multi-cloud` | `/solutions/compliance` | `/resources/documentation` | `/resources/case-studies` | `/resources/blog` | `/resources/api` | `/company/about` | `/company/news` | `/company/contact` | `/company/partners`;
+  subItems?: Array<{
+    name: string;
+    href: `/products/cost-management` | `/solutions/enterprise` | `/solutions/startup` | `/solutions/multi-cloud` | `/solutions/compliance` | `/resources/documentation` | `/resources/case-studies` | `/resources/blog` | `/resources/api` | `/company/about` | `/company/news` | `/company/contact` | `/company/partners` | `/pricing`;
+  }>;
+}
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -20,55 +30,49 @@ export default function Navigation() {
     setIsMenuOpen(!isMenuOpen)
   }
 
-  const navItems = [
+  const navItems: NavItem[] = [
     {
       name: 'Products',
-      href: '/products',
+      href: '/products' as const,
       subItems: [
-        { name: 'Cloud Cost Management', href: '/products/cost-management' },
-        { name: 'Financial Analytics', href: '/products/analytics' },
-        { name: 'Compliance Dashboard', href: '/products/compliance' },
-        { name: 'Team Collaboration', href: '/products/collaboration' },
+        { name: 'Cloud Cost Management', href: '/products/cost-management' as const },
       ],
     },
     {
       name: 'Solutions',
-      href: '/solutions',
+      href: '/solutions' as const,
       subItems: [
-        { name: 'Enterprise Finance', href: '/solutions/enterprise' },
-        { name: 'Startup Growth', href: '/solutions/startup' },
-        { name: 'Multi-Cloud Management', href: '/solutions/multi-cloud' },
-        { name: 'Regulatory Compliance', href: '/solutions/compliance' },
+        { name: 'Enterprise Finance', href: '/solutions/enterprise' as const },
+        { name: 'Startup Growth', href: '/solutions/startup' as const },
+        { name: 'Multi-Cloud Management', href: '/solutions/multi-cloud' as const },
+        { name: 'Regulatory Compliance', href: '/solutions/compliance' as const },
       ],
     },
     {
       name: 'Resources',
-      href: '/resources',
+      href: '/resources' as const,
       subItems: [
-        { name: 'Documentation', href: '/resources/documentation' },
-        { name: 'Case Studies', href: '/resources/case-studies' },
-        { name: 'Blog', href: '/resources/blog' },
-        { name: 'API Reference', href: '/resources/api' },
+        { name: 'Documentation', href: '/resources/documentation' as const },
+        { name: 'Case Studies', href: '/resources/case-studies' as const },
+        { name: 'Blog', href: '/resources/blog' as const },
+        { name: 'API Reference', href: '/resources/api' as const },
       ],
     },
     {
       name: 'Pricing',
-      href: '/pricing',
+      href: '/pricing' as const,
       subItems: [
-        { name: 'Plans Overview', href: '/pricing' },
-        { name: 'Compare Plans', href: '/pricing/compare' },
-        { name: 'Enterprise Options', href: '/pricing/enterprise' },
+        { name: 'Plans Overview', href: '/pricing' as const },
       ],
     },
     {
       name: 'Company',
-      href: '/company',
+      href: '/company' as const,
       subItems: [
-        { name: 'About Us', href: '/company/about' },
-        { name: 'Careers', href: '/company' },
-        { name: 'News', href: '/company/news' },
-        { name: 'Contact', href: '/company/contact' },
-        { name: 'Partners', href: '/company/partners' },
+        { name: 'About Us', href: '/company/about' as const },
+        { name: 'News', href: '/company/news' as const },
+        { name: 'Contact', href: '/company/contact' as const },
+        { name: 'Partners', href: '/company/partners' as const },
       ],
     },
   ]
@@ -87,19 +91,19 @@ export default function Navigation() {
           <nav className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
               <div key={item.name} className="relative group">
-                <Link 
-                  href={item.href} 
-                  className="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+                <Link
+                  href={item.href}
+                  className="text-gray-700 hover:text-blue-600 font-medium transition-colors block py-2"
                 >
                   {item.name}
                 </Link>
                 {item.subItems && (
-                  <div className="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                  <div className="absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 pointer-events-none group-hover:pointer-events-auto">
                     {item.subItems.map((subItem) => (
                       <Link
                         key={subItem.name}
                         href={subItem.href}
-                        className="block px-4 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600"
+                        className="block px-4 py-2 text-gray-70 hover:bg-blue-50 hover:text-blue-600"
                       >
                         {subItem.name}
                       </Link>

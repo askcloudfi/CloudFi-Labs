@@ -11,12 +11,16 @@ export default function ProfileNotFound() {
           The profile you're looking for doesn't exist or has been removed.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild className="bg-indigo-600 hover:bg-indigo-700 text-white">
-            <Link href="/profile">Go to Your Profile</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/">Go Home</Link>
-          </Button>
+          <Link href="/profile">
+            <Button className="bg-indigo-600 hover:bg-indigo-700 text-white">
+              Go to Your Profile
+            </Button>
+          </Link>
+          <Link href="/">
+            <Button variant="outline">
+              Go Home
+            </Button>
+          </Link>
         </div>
       </div>
     </div>

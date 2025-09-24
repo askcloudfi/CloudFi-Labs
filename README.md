@@ -252,11 +252,15 @@ docker-compose logs frontend
 
 ## 🚀 Deployment
 
+CloudFi Labs is deployed on Vercel with the following production URLs:
+
+- **Frontend**: [https://cloud-fi-labs-frontend.vercel.app](https://cloud-fi-labs-frontend.vercel.app)
+- **Backend**: [https://cloud-fi-labs-backend.vercel.app](https://cloud-fi-labs-backend.vercel.app)
+
 CloudFi Labs uses automated deployment with multiple environments:
 
 - **Development**: Local development environment
-- **Staging**: `https://staging.cloudfi-labs.com`
-- **Production**: `https://cloudfi-labs.com`
+- **Production**: Deployed on Vercel
 
 > 📖 **For complete deployment information, see [Deployment Guide](./docs/deployment-guide.md)**
 

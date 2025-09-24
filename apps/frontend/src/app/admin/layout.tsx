@@ -31,7 +31,6 @@ const navigation = [
   { name: 'Subscriptions', href: '/admin/subscription' as const, icon: Package },
   { name: 'Audit Logs', href: '/admin/audit' as const, icon: Shield },
   { name: 'API Management', href: '/admin/api' as const, icon: Shield },
-  { name: 'Logs Management', href: '/admin/logs' as const, icon: FileText },
   { name: 'Backup Management', href: '/admin/backups' as const, icon: Shield },
   { name: 'Security', href: '/admin/security' as const, icon: Lock },
   { name: 'Settings', href: '/admin/settings' as const, icon: Settings },

@@ -1,12 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { 
-  Lock, 
-  Shield, 
-  Key, 
-  User, 
-  Search, 
+import {
+  Lock,
+  Shield,
+  Key,
+  User,
+  Search,
   Filter,
   MoreHorizontal,
   Eye,
@@ -18,7 +18,8 @@ import {
   Clock,
   Wifi,
   MapPin,
-  Globe
+  Globe,
+  Plus
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 

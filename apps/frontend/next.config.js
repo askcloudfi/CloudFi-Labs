@@ -10,7 +10,7 @@ const nextConfig = {
     dirs: ['src'],
  },
   env: {
-    CUSTOM_KEY: process.env.CUSTOM_KEY,
+    CUSTOM_KEY: process.env.CUSTOM_KEY || (process.env.NODE_ENV === 'production' ? 'prod-default-key' : 'dev-default-key'),
   },
   // Enable output tracing for proper deployment on Vercel
   output: 'standalone',

@@ -11,12 +11,16 @@ export default function SolutionsNotFound() {
           The solution you're looking for doesn't exist or has been moved.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild className="bg-indigo-600 hover:bg-indigo-700 text-white">
-            <Link href="/solutions">View All Solutions</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href="/">Go Home</Link>
-          </Button>
+          <Link href="/solutions">
+            <Button className="bg-indigo-600 hover:bg-indigo-700 text-white">
+              View All Solutions
+            </Button>
+          </Link>
+          <Link href="/">
+            <Button variant="outline">
+              Go Home
+            </Button>
+          </Link>
         </div>
       </div>
     </div>
